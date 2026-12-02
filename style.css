@@ -1,0 +1,328 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #EDECEC;
+    color: #2c2e2a;
+    margin: 0;
+}
+
+.pp-navbar {
+    background-color: #B7C396;
+    border-bottom: 1px solid #CCCCCC;
+}
+
+.pp-navbar .navbar-brand {
+    color: #222420;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.pp-navbar .nav-link {
+    color: #222420;
+    font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+.pp-navbar .nav-link:hover {
+    color: #FEFEFE;
+}
+
+.pp-logo-nav {
+    width: 38px !important;
+    height: 38px !important;
+    max-width: 38px !important;
+    object-fit: contain;
+    background-color: #FEFEFE;
+    border: 2px solid #222420;
+    border-radius: 50%;
+    padding: 2px;
+    margin-right: 8px;
+}
+
+.pp-logo-hero {
+    width: 72px !important;
+    height: 72px !important;
+    max-width: 72px !important;
+    object-fit: contain;
+    background-color: #FEFEFE;
+    border: 2px solid #9aa779;
+    border-radius: 50%;
+    padding: 4px;
+}
+
+.pp-logo-footer {
+    width: 34px !important;
+    height: 34px !important;
+    max-width: 34px !important;
+    object-fit: contain;
+    background-color: #FEFEFE;
+    border: 1px solid #9aa779;
+    border-radius: 50%;
+    padding: 2px;
+    margin-right: 6px;
+}
+
+.pp-btn-main {
+    background-color: #B7C396;
+    color: #222420;
+    font-weight: bold;
+    border: 1px solid #9aa779;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pp-btn-main:hover {
+    background-color: #BA9A91;
+    color: #FEFEFE;
+    border-color: #BA9A91;
+    transform: translateY(-2px);
+}
+
+.pp-btn-sky {
+    background-color: #FEFEFE;
+    color: #222420;
+    font-weight: bold;
+    border: 1px solid #a4837a;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pp-btn-sky:hover {
+    background-color: #BA9A91;
+    color: #FEFEFE;
+    border-color: #BA9A91;
+    transform: translateY(-2px);
+}
+
+.pp-btn-outline {
+    color: #2c2e2a;
+    background-color: #FEFEFE;
+    border: 1px solid #BA9A91;
+    font-weight: bold;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pp-btn-outline:hover {
+    background-color: #BA9A91;
+    color: #FEFEFE;
+    transform: translateY(-2px);
+}
+
+.pp-hero {
+    background-color: #E0E7D7;
+    padding: 72px 0;
+    border-bottom: 1px solid #CCCCCC;
+}
+
+.pp-hero h1 {
+    color: #222420;
+    font-size: 48px;
+    line-height: 1.12;
+    font-weight: bold;
+}
+
+.pp-hero p {
+    color: #4a4d47;
+}
+
+.pp-section {
+    padding: 55px 0;
+    background-color: #EDECEC;
+}
+
+.pp-section-alt {
+    background-color: #E0E7D7;
+    padding: 55px 0;
+    border-top: 1px solid #CCCCCC;
+    border-bottom: 1px solid #CCCCCC;
+}
+
+.pp-section h1,
+.pp-section h2,
+.pp-section-alt h2 {
+    color: #222420;
+    font-weight: bold;
+}
+
+.pp-card {
+    background-color: #FEFEFE;
+    border: 1px solid #CCCCCC;
+    border-radius: 10px;
+    padding: 24px;
+    height: 100%;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pp-card:hover {
+    transform: translateY(-4px);
+    border-color: #BA9A91;
+}
+
+.pp-portrait-card {
+    background-color: #FEFEFE;
+    border: 1px solid #CCCCCC;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pp-portrait-card:hover {
+    transform: translateY(-5px);
+    border-color: #BA9A91;
+}
+
+.pp-portrait-top {
+    background-color: #B7C396;
+    border-bottom: 1px solid #9aa779;
+    padding: 18px 20px;
+}
+
+.pp-portrait-top-rose {
+    background-color: #B7C396;
+    border-bottom: 1px solid #a4837a;
+    padding: 18px 20px;
+}
+
+.pp-portrait-card .pp-portrait-top-rose h3 {
+    color: #222420;
+}
+
+.pp-portrait-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pp-card h3,
+.pp-portrait-card h3 {
+    color: #222420;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.pp-text-muted {
+    color: #5b5e57;
+}
+
+.pp-tag-lilac {
+    display: inline-block;
+    background-color: #BA9A91;
+    color: #FEFEFE;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.pp-tag-sky {
+    display: inline-block;
+    background-color: #BA9A91;
+    color: #222420;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.pp-price {
+    color: #7c8a58;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+footer {
+    background-color: #E0E7D7;
+    border-top: 1px solid #CCCCCC;
+    color: #4a4d47;
+    padding: 35px 0;
+}
+
+footer h5 {
+    color: #222420;
+    font-weight: bold;
+}
+
+footer a {
+    color: #5b5e57;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #BA9A91;
+}
+
+.pp-avatar-box {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #B7C396;
+    background-color: #E0E7D7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pp-avatar-img {
+    width: 110px !important;
+    height: 110px !important;
+    max-width: 110px !important;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .pp-hero h1 {
+        font-size: 36px;
+    }
+
+    .pp-portrait-card {
+        min-height: 270px;
+    }
+}
+
+.pp-nav-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background-color: #FEFEFE;
+    color: #222420;
+    border: 1px solid #B7C396;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pp-nav-btn:hover {
+    background-color: #B7C396;
+    color: #222420;
+    border-color: #9AA876;
+}
+
+.pp-nav-btn.active {
+    background-color: #9AA876;
+    color: #222420;
+    border-color: #7D8B5B;
+}
+
+.pp-nav-btn-accent {
+    background-color: #E0E7D7;
+    border-color: #BA9A91;
+}
+
+.pp-nav-btn-accent:hover,
+.pp-nav-btn-accent.active {
+    background-color: #BA9A91;
+    color: #FEFEFE;
+    border-color: #A4837A;
+}
