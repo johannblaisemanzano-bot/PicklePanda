@@ -174,7 +174,7 @@ $selectedDate = isset($_GET['date']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', trim
 $selectedStartHour = isset($_GET['start_hour']) ? max(6, min(21, (int)$_GET['start_hour'])) : 6;
 $selectedEndHour = isset($_GET['end_hour']) ? max(7, min(22, (int)$_GET['end_hour'])) : 7;
 
-// Handle Court Reservation Submission
+// handle court booking submission
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['action'] == "book_court") {
     if (!$isLoggedIn) {
         header("location:login.php?auth=required");
