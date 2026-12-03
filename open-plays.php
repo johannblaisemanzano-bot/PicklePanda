@@ -26,7 +26,7 @@ $currentUserId = $isLoggedIn ? (int)$_SESSION['user_id'] : 0;
 $currentRole = ($isLoggedIn && isset($_SESSION['role'])) ? $_SESSION['role'] : "";
 $isAdmin = ($isLoggedIn && $currentRole == "admin");
 
-// Handle Create New Open Play (Admin only)
+// handle create new open play
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['action'] == "create_session") {
     if (!$isLoggedIn) {
         header("location:login.php?auth=required");
@@ -57,20 +57,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
             $sqlInsert = "INSERT INTO open_play_sessions
                           (organizer_id, title, venue_name, location_text, skill_level, play_date, start_time, end_time, price_per_slot, max_players, current_players, status, notes, created_at)
                           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', ?, GETDATE())";
-            $paramsInsert = [
-                $currentUserId,
-                $title,
-                $venueName,
-                $locationText,
-                $skillLevel,
-                $playDate,
-                $startTime,
-                $endTime,
-                $pricePerSlot,
-                $maxPlayers,
-                $notes
-            ];
-            $stmtInsert = sqlsrv_query($connect, $sqlInsert, $paramsInsert);
+
+            $stmtInsert = sqlsrv_query($connect, $sqlInsert, [
+                $currentUserId, $title, $venueName, $locationText, $skillLevel,
+                $playDate, $startTime, $endTime, $pricePerSlot, $maxPlayers, $notes
+            ]);
             if ($stmtInsert == false) {
                 die(print_r(sqlsrv_errors(), true));
             }
@@ -147,14 +138,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
                     die(print_r(sqlsrv_errors(), true));
                 }
 
-                // Ensure player profile exists without tallying points
+                // Ensure player profile exists
                 $sqlProfCheck = "SELECT profile_id FROM player_profiles WHERE user_id = ?";
                 $stmtProfCheck = sqlsrv_query($connect, $sqlProfCheck, [$currentUserId]);
                 $profCheckRow = ($stmtProfCheck != false) ? sqlsrv_fetch_array($stmtProfCheck, SQLSRV_FETCH_ASSOC) : null;
 
                 if (!$profCheckRow) {
-                    $sqlInsProf = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, ranking_points, matches_played, bio, updated_at)
-                                   VALUES (?, '', 'Pickleball', 'Beginner', 0, 0, '', GETDATE())";
+                    $sqlInsProf = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, matches_played, bio, updated_at)
+                                   VALUES (?, '', 'Pickleball', 'Beginner', 0, '', GETDATE())";
                     sqlsrv_query($connect, $sqlInsProf, [$currentUserId]);
                 }
 

@@ -33,7 +33,7 @@ $message = "";
 $errorMessage = "";
 
 // ensure that the player has a profile row in the player_profiles table
-$sqlCheckProf = "SELECT profile_id, avatar_url, preferred_sports, skill_level, ranking_points, matches_played, bio
+$sqlCheckProf = "SELECT profile_id, avatar_url, preferred_sports, skill_level, matches_played, bio
                  FROM player_profiles
                  WHERE user_id = ?";
 $stmtCheckProf = sqlsrv_query($connect, $sqlCheckProf, [$currentUserId]);
@@ -43,8 +43,8 @@ if ($stmtCheckProf == false) {
 $existingProf = sqlsrv_fetch_array($stmtCheckProf, SQLSRV_FETCH_ASSOC);
 
 if (!$existingProf) {
-    $sqlInitProf = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, ranking_points, matches_played, bio, updated_at)
-                    VALUES (?, '', 'Pickleball', 'Beginner', 0, 0, '', GETDATE())";
+    $sqlInitProf = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, matches_played, bio, updated_at)
+                    VALUES (?, '', 'Pickleball', 'Beginner', 0, '', GETDATE())";
     $stmtInitProf = sqlsrv_query($connect, $sqlInitProf, [$currentUserId]);
     if ($stmtInitProf == false) {
         die(print_r(sqlsrv_errors(), true));
@@ -287,7 +287,7 @@ $sqlUser = "SELECT user_id, full_name, email, role, created_at FROM users WHERE 
 $stmtUser = sqlsrv_query($connect, $sqlUser, [$currentUserId]);
 $userRow = ($stmtUser != false) ? sqlsrv_fetch_array($stmtUser, SQLSRV_FETCH_ASSOC) : null;
 
-$sqlProf = "SELECT avatar_url, preferred_sports, skill_level, ranking_points, matches_played, bio
+$sqlProf = "SELECT avatar_url, preferred_sports, skill_level, matches_played, bio
             FROM player_profiles
             WHERE user_id = ?";
 $stmtProf = sqlsrv_query($connect, $sqlProf, [$currentUserId]);
