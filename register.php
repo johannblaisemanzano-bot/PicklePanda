@@ -64,8 +64,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $newUserId = $idArray['NEW_USER_ID'];
 
             if ($role == "player") {
-                $sql3 = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, ranking_points, matches_played, bio, updated_at)
-                         VALUES (?, '', 'Pickleball', 'Beginner', 0, 0, '', GETDATE())";
+                $sql3 = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, matches_played, bio, updated_at)
+                         VALUES (?, '', 'Pickleball', 'Beginner', 0, '', GETDATE())";
                 $params3 = [$newUserId];
                 $result3 = sqlsrv_query($connect, $sql3, $params3);
                 if ($result3 == false) {
