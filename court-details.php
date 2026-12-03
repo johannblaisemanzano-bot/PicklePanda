@@ -356,7 +356,7 @@ include "header.php";
                                         <?php echo (int)$hourlyRate; ?>/hour x <?php echo $validHours; ?> <?php echo ($validHours == 1) ? "hour" : "hours"; ?>
                                     </div>
                                     <div class="fw-bold">
-                                        Total: <?php echo number_format($computedTotal, 0); ?>
+                                        Total: PHP <?php echo number_format($computedTotal, 0); ?>
                                     </div>
                                 <?php } else { ?>
                                     <div class="small text-danger">End time must be later than start time.</div>

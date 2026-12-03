@@ -334,13 +334,13 @@ include "header.php";
             <div class="alert alert-danger"><?php echo $errorMessage; ?></div>
         <?php } ?>
 
-        <!-- Search & Filter Form -->
+        <!-- search and filter form -->
         <div class="pp-card mb-4" style="height: auto;">
             <form method="get" action="open-plays.php" class="row g-3 align-items-end">
                 <div class="col-md-4">
                     <label class="form-label">Search Title, Venue, or Location</label>
                     <input type="text" name="search" class="form-control"
-                           placeholder="e.g., ALAB, Imus, Sunrise"
+                           placeholder="e.g., Dasmarinas, Open Play"
                            value="<?php echo htmlspecialchars($searchKeyword); ?>">
                 </div>
                 <div class="col-md-3">

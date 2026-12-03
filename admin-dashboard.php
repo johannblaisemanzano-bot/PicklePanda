@@ -92,8 +92,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
                 if ($stmtChkP == false || !sqlsrv_fetch_array($stmtChkP, SQLSRV_FETCH_ASSOC)) {
                     sqlsrv_query(
                         $connect,
-                        "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, matches_played, bio, updated_at) VALUES (?, '', 'Pickleball', 'Beginner', 0, '', GETDATE())",
-                        [$targetUserId]
+                        "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, matches_played, bio, updated_at) VALUES ($targetUserId, '', 'Pickleball', 'Beginner', 0, '', GETDATE())"
                     );
                 }
             }
@@ -121,11 +120,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
         } else {
             $sqlInsOP = "INSERT INTO open_play_sessions
                          (organizer_id, title, venue_name, location_text, skill_level, play_date, start_time, end_time, price_per_slot, max_players, current_players, status, notes, created_at)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'open', ?, GETDATE())";
-            $stmtInsOP = sqlsrv_query($connect, $sqlInsOP, [
-                $currentAdminId, $title, $venueName, $locationText, $skillLevel,
-                $playDate, $startTime, $endTime, $pricePerSlot, $maxPlayers, $notes
-            ]);
+                         VALUES ($currentAdminId, '$title', '$venueName', '$locationText', '$skillLevel', '$playDate', '$startTime', '$endTime', $pricePerSlot, $maxPlayers, 0, 'open', '$notes', GETDATE())";
+            $stmtInsOP = sqlsrv_query($connect, $sqlInsOP);
             if ($stmtInsOP == false) {
                 die(print_r(sqlsrv_errors(), true));
             }
@@ -193,10 +189,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
             $errorMessage = "Please provide a valid court name, location, and positive hourly rate.";
         } else {
             $sqlInsCourt = "INSERT INTO courts (owner_id, court_name, sport_type, location_text, surface_type, hourly_rate, is_active, description, created_at)
-                            VALUES (?, ?, ?, ?, ?, ?, 1, ?, GETDATE())";
-            $stmtInsCourt = sqlsrv_query($connect, $sqlInsCourt, [
-                $currentAdminId, $courtName, $sportType, $locationText, $surfaceType, $hourlyRate, $description
-            ]);
+                            VALUES ($currentAdminId, '$courtName', '$sportType', '$locationText', '$surfaceType', $hourlyRate, 1, '$description', GETDATE())";
+            $stmtInsCourt = sqlsrv_query($connect, $sqlInsCourt);
             if ($stmtInsCourt == false) {
                 die(print_r(sqlsrv_errors(), true));
             }
@@ -311,10 +305,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action'])) {
             } else {
                 $sqlBlk = "INSERT INTO blocked_slots
                            (court_id, block_date, start_time, end_time, reason, created_by, created_at)
-                           VALUES (?, ?, ?, ?, ?, ?, GETDATE())";
-                $stmtBlk = sqlsrv_query($connect, $sqlBlk, [
-                    $courtId, $blockDate, $startStr, $endStr, $reason, $currentAdminName
-                ]);
+                           VALUES ($courtId, '$blockDate', '$startStr', '$endStr', '$reason', '$currentAdminName', GETDATE())";
+                $stmtBlk = sqlsrv_query($connect, $sqlBlk);
                 if ($stmtBlk == false) {
                     sqlsrv_rollback($connect);
                     die(print_r(sqlsrv_errors(), true));
@@ -507,7 +499,6 @@ include "header.php";
             <div class="d-flex gap-2">
                 <a href="open-plays.php" class="btn pp-btn-main btn-sm">Open Plays Feed</a>
                 <a href="court-rental.php" class="btn pp-btn-sky btn-sm">Court Rental</a>
-                <a href="logout.php" class="btn pp-btn-outline btn-sm">Logout</a>
             </div>
         </div>
 

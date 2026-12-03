@@ -44,8 +44,8 @@ $existingProf = sqlsrv_fetch_array($stmtCheckProf, SQLSRV_FETCH_ASSOC);
 
 if (!$existingProf) {
     $sqlInitProf = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, matches_played, bio, updated_at)
-                    VALUES (?, '', 'Pickleball', 'Beginner', 0, '', GETDATE())";
-    $stmtInitProf = sqlsrv_query($connect, $sqlInitProf, [$currentUserId]);
+                    VALUES ($currentUserId, '', 'Pickleball', 'Beginner', 0, '', GETDATE())";
+    $stmtInitProf = sqlsrv_query($connect, $sqlInitProf);
     if ($stmtInitProf == false) {
         die(print_r(sqlsrv_errors(), true));
     }
@@ -427,7 +427,6 @@ include "header.php";
             <div class="d-flex gap-2">
                 <a href="open-plays.php" class="btn pp-btn-main btn-sm">Browse Open Plays</a>
                 <a href="court-rental.php" class="btn pp-btn-sky btn-sm">Rent a Court</a>
-                <a href="logout.php" class="btn pp-btn-outline btn-sm">Logout</a>
             </div>
         </div>
 
@@ -522,7 +521,7 @@ include "header.php";
 
             <div class="col-lg-7">
                 <div class="pp-card" style="height: auto;">
-                    <h3>Edit Profile &amp; Profile Picture</h3>
+                    <h3>Edit Profile</h3>
                     <form method="post" action="player-dashboard.php" enctype="multipart/form-data">
                         <input type="hidden" name="action" value="update_profile">
 

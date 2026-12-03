@@ -48,9 +48,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
             $sql1 = "INSERT INTO users (full_name, email, password_hash, role, is_active, created_at, updated_at)
-                     VALUES (?, ?, ?, ?, 1, GETDATE(), GETDATE())";
-            $params1 = [$fullname, $email, $passwordHash, $role];
-            $result1 = sqlsrv_query($connect, $sql1, $params1);
+                     VALUES ('$fullname', '$email', '$passwordHash', '$role', 1, GETDATE(), GETDATE())";
+            $result1 = sqlsrv_query($connect, $sql1);
             if ($result1 == false) {
                 die(print_r(sqlsrv_errors(), true));
             }
@@ -65,9 +64,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             if ($role == "player") {
                 $sql3 = "INSERT INTO player_profiles (user_id, avatar_url, preferred_sports, skill_level, matches_played, bio, updated_at)
-                         VALUES (?, '', 'Pickleball', 'Beginner', 0, '', GETDATE())";
-                $params3 = [$newUserId];
-                $result3 = sqlsrv_query($connect, $sql3, $params3);
+                         VALUES ($newUserId, '', 'Pickleball', 'Beginner', 0, '', GETDATE())";
+                $result3 = sqlsrv_query($connect, $sql3);
                 if ($result3 == false) {
                     die(print_r(sqlsrv_errors(), true));
                 }
